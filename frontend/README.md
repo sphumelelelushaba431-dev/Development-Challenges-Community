@@ -4,14 +4,14 @@ Static pages, with no framework and no build step. `css/app.css` is already comp
 
 ## Run
 ```
-python -m http.server 3000        # or: npx serve -l 3000 .
+python serve.py
 ```
-Then open http://localhost:3000. The backend must be running (see `../backend/README.md`).
+Then open http://localhost:3000. The backend must be running at `127.0.0.1:5000` (see `../backend/README.md`). The frontend server proxies `/api` requests to it, keeping browser requests on the frontend origin.
 
 ## Configuration — `js/config.js`
 ```js
 window.DCC_CONFIG = {
-  apiBase: 'http://127.0.0.1:5000/api',   // where the Flask API runs
+  apiBase: '/api',                         // proxied by serve.py to the Flask API
   demo: false                              // true = no backend: sample data, no sign-in needed
 };
 ```
