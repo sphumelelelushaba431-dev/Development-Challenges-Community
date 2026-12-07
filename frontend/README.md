@@ -21,7 +21,7 @@ window.DCC_CONFIG = {
 };
 ```
 
-To rebuild the bundled phone-number validator and country flags used by its picker:
+To rebuild the bundled phone-number validator and the country flags used by its picker:
 
 ```sh
 npm install
@@ -35,20 +35,21 @@ npm run build:flags
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page with contact information and registration, login, and dashboard links |
-| `public.html` + `js/public.js` | Public dashboard with impact metrics, progress, submissions, date filters, and dark mode |
-| `login.html` + `js/login.js` | Login and forgotten-password flow |
-| `register.html` + `js/register.js` | Terms, POPIA consent, and member registration |
-| `workspace.html` + `js/workspace.js` | Signed-in member workspace; available actions depend on account role |
-| `student.html`, `supervisor.html`, `representative.html`, `admin.html` | Legacy dashboards that redirect to `workspace.html` |
-| `terms.html`, `privacy.html` | Terms and Conditions and the POPIA Privacy Policy |
+| `index.html` | Home: background photo, How it can assist, Contact, and Register / Login / Dashboard buttons |
+| `public.html` + `js/public.js` | Public dashboard for visitors: impact metrics, progress strip, previous solutions, submissions by area, date-range calendar, dark mode |
+| `login.html` + `js/login.js` | Login and forgotten password |
+| `register.html` + `js/register.js` | Step 1: Terms and Conditions + POPIA consent. Step 2: the member form |
+| `workspace.html` + `js/workspace.js` | The only page after sign-in. Buttons are gated by the role saved on the account: Student, Representative, and other member roles |
+| `student.html`, `supervisor.html`, `representative.html`, `admin.html` | Old dashboards — redirect to `workspace.html` |
+| `terms.html`, `privacy.html` | Terms and Conditions, and the Privacy Policy (POPIA) |
 
 ## Shared code
 
-| Path | Purpose |
+| File | What it does |
 |---|---|
-| `js/config.js`, `js/api.js` | API configuration and client |
-| `js/ui.js`, `js/charts.js` | Shared interface components and SVG charts |
-| `js/keywords.js`, `js/matching.js` | Browser-side keyword extraction and matching, including demo tooling |
-| `images/` | Home-page photo and favicon |
-| `src/input.css`, `build.mjs` | Tailwind source for `css/app.css` |
+| `js/config.js`, `js/api.js` | Backend address and API client |
+| `js/ui.js` | Header, notifications, profile panel (including photo upload), settings, meetings, pop-up windows, date-range calendar, layout helpers |
+| `js/charts.js` | Donut, bar and bullet charts drawn in SVG, with hover tooltips |
+| `js/keywords.js`, `js/matching.js` | Browser copy of keyword extraction and matching, used in demo mode and by `tools/keyword-tester.html`. With the backend, the server's Python model decides |
+| `images/` | Home photo and favicon |
+| `src/input.css`, `build.mjs` | Tailwind source of `css/app.css`. Only needed if you change the styles (`npm install tailwindcss@4 && node build.mjs`) |
