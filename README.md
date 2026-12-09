@@ -40,7 +40,7 @@ The root `render.yaml` deploys the frontend and API together as one Flask web se
 This Blueprint uses a paid Starter web service because SQLite and uploaded files need a persistent disk. Demo accounts use the shared password `Demo@1234`; replace or remove demo data before using this deployment with real users or data. The administrator signs in as `DCC00000` using the `ADMIN_PASSWORD` entered during setup.
 
 ## Demo accounts
-**Administrator:** Member no. **`DCC00000`**, password **`Admin@2026`** (change it with the `ADMIN_PASSWORD` environment variable before the database is created, or under Settings after signing in). Only the administrator can approve, decline or unlock user accounts and open the **Audit log**.
+**Administrator:** Member no. **`DCC00000`**, password **`Admin@2025`** (change it with the `ADMIN_PASSWORD` environment variable before the database is created, or under Settings after signing in). Only the administrator can approve, decline or unlock user accounts and open the **Audit log**.
 
 The password for every other account is **`Demo@1234`**.
 
